@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: #030712;
+    color: #f1f5f9;
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #0a0f1e; }
+  ::-webkit-scrollbar-thumb { background: #1e2d4a; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #2563eb; }
+}
+
+@layer components {
+  .card {
+    @apply bg-navy-800 border border-navy-600 rounded-2xl;
+  }
+  .btn-primary {
+    @apply bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-white font-semibold
+           rounded-xl px-5 py-2.5 transition-all duration-150 disabled:opacity-40
+           disabled:cursor-not-allowed flex items-center gap-2 justify-center;
+  }
+  .btn-secondary {
+    @apply bg-navy-700 hover:bg-navy-600 border border-navy-500 text-slate-200
+           font-medium rounded-xl px-5 py-2.5 transition-all duration-150
+           flex items-center gap-2 justify-center;
+  }
+  .btn-danger {
+    @apply bg-red-600/20 hover:bg-red-600/30 border border-red-500/50 text-red-400
+           font-medium rounded-xl px-5 py-2.5 transition-all duration-150
+           flex items-center gap-2 justify-center;
+  }
+  .btn-success {
+    @apply bg-emerald-600 hover:bg-emerald-500 text-white font-semibold
+           rounded-xl px-5 py-2.5 transition-all duration-150
+           flex items-center gap-2 justify-center;
+  }
+  .btn-orange {
+    @apply bg-orange-600/20 hover:bg-orange-600/30 border border-orange-500/60
+           text-orange-400 font-semibold rounded-xl px-5 py-2.5 transition-all
+           flex items-center gap-2 justify-center;
+  }
+  .input {
+    @apply w-full bg-navy-900 border border-navy-600 rounded-xl px-4 py-2.5
+           text-slate-100 placeholder-slate-600 focus:outline-none
+           focus:border-blue-500 focus:ring-1 focus:ring-blue-500/50 transition-all;
+  }
+  .tag {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium;
+  }
+  .shimmer {
+    background: linear-gradient(90deg, #0f1729 25%, #162035 50%, #0f1729 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+  .report-text {
+    @apply font-mono text-sm leading-relaxed text-slate-200 whitespace-pre-wrap;
+  }
+}
